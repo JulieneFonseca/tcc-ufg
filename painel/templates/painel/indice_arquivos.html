@@ -1,0 +1,109 @@
+{% extends "painel/base.html" %}
+{% load apresentacao %}
+
+{% block titulo %}Arquivos de {{ indice.nome }}{% endblock %}
+
+{% block conteudo %}
+<p><a href="{% url 'indice' indice.nome %}">Voltar ao índice</a></p>
+<div class="cabecalho"><h1>Arquivos do índice</h1></div>
+<p class="resumo">{{ indice.nome }}. Chunk {{ indice.tamanho|floatformat:"0g" }}, sobreposição {{ indice.overlap|floatformat:"0g" }}, embedding {{ indice.embedding }}.</p>
+
+{% if erro %}
+<p class="aviso erro" role="alert">{{ erro }}</p>
+{% else %}
+<p class="nota">Desmarque um arquivo para tirá-lo do índice ou marque um arquivo de <code>base/</code> que ainda não está nele. Nada muda neste índice: a alteração cria <b>uma cópia nova</b>, e o original continua como está. Só os arquivos incluídos passam pelo embedding. Para incluir uma norma nova, cadastre-a antes em <a href="{% url 'normas' %}">Normas</a>.</p>
+
+<form method="post">
+  {% csrf_token %}
+  <section class="bloco">
+    <div class="overflow-auto rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>No índice</th>
+            <th>Arquivo</th>
+            <th>Fonte</th>
+            <th class="numero">Trechos</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for linha in linhas %}
+          <tr>
+            <td>
+              {% if revisao %}
+              <input type="checkbox" {% if linha.marcado %}checked{% endif %} disabled aria-label="{{ linha.nome }}">
+              {% if linha.marcado %}<input type="hidden" name="manter" value="{{ linha.nome }}">{% endif %}
+              {% else %}
+              <input type="checkbox" name="manter" value="{{ linha.nome }}" {% if linha.marcado %}checked{% endif %}{% if linha.fixo %} disabled{% endif %} aria-label="Manter {{ linha.nome }} no índice">
+              {% endif %}
+            </td>
+            <td>{{ linha.nome }}</td>
+            <td>{{ linha.fonte|nome_fonte }}</td>
+            <td class="numero">{{ linha.trechos|floatformat:"0g" }}</td>
+            <td>
+              {% if linha.fixo %}<span class="nota">processos de um CSV que saiu de base/cjf; não dá para retirar por arquivo</span>
+              {% elif linha.no_indice and not linha.marcado %}<span class="situacao falhou">será retirado</span>
+              {% elif not linha.no_indice and linha.marcado %}<span class="situacao pronto">será incluído</span>
+              {% elif linha.no_indice and linha.na_base %}<span class="nota">no índice e em base/</span>
+              {% elif linha.no_indice %}<span class="nota">só no índice; já não está em base/</span>
+              {% else %}<span class="nota">só em base/; fora do índice</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% if revisao %}
+  <section class="bloco">
+    <h2>Revisão das alterações</h2>
+    {% if revisao.retirar %}
+    <h3>Retirar da cópia</h3>
+    <ul>
+      {% for item in revisao.retirar %}<li><b>{{ item.nome }}</b> ({{ item.fonte|nome_fonte }}): {{ item.trechos|floatformat:"0g" }} trechos saem. Não há embedding.</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if revisao.incluir %}
+    <h3>Incluir na cópia</h3>
+    <div class="overflow-auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Arquivo</th>
+            <th class="numero">Documentos</th>
+            <th class="numero">Trechos novos</th>
+            <th class="numero">Caracteres</th>
+            <th class="numero">Tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in revisao.incluir %}
+          <tr>
+            <td>{{ item.nome }}</td>
+            <td class="numero">{{ item.documentos|floatformat:"0g" }}</td>
+            <td class="numero">{{ item.chunks|floatformat:"0g" }}</td>
+            <td class="numero">{{ item.caracteres|floatformat:"0g" }}</td>
+            <td class="numero">{{ item.tokens_min|floatformat:"0g" }} a {{ item.tokens_max|floatformat:"0g" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    <p>A cópia sai com {{ revisao.trechos_retirados|floatformat:"0g" }} trechos a menos e {{ revisao.trechos_novos|floatformat:"0g" }} a mais que o original.</p>
+    <p class="nota">Jurisprudência é escolhida por CSV. Ao retirar um CSV, saem os processos cuja última ocorrência está nele; um processo repetido em outro CSV não volta com a versão do outro. Ao incluir um CSV, um processo que já esteja no índice é substituído pela versão do CSV incluído. Em casos assim a cópia pode diferir de um índice reconstruído do zero.</p>
+    {{ formulario.non_field_errors }}
+    {{ formulario.prefixo.as_field_group }}
+    <div class="acoes">
+      <button type="submit" name="acao" value="confirmar" data-espera="Iniciando a construção">Gerar índice derivado</button>
+      <a href="{% url 'indice_arquivos' indice.nome %}">Voltar e editar</a>
+    </div>
+  </section>
+  {% else %}
+  <button type="submit" name="acao" value="revisar" data-espera="Calculando a estimativa">Revisar alterações</button>
+  {% endif %}
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "painel/base.html" %}
+
+{% block titulo %}Normas{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Normas</h1>
+  <button type="submit" form="form-normas">Salvar cadastro</button>
+</div>
+<p class="resumo">Cadastro das normas de legislação, gravado em <code>base/juridica/fontes.yaml</code>. O nome do arquivo é a chave da norma e não pode ser alterado. Mudanças valem para os índices construídos a partir de agora; os índices já prontos guardam o nome da norma como estava quando foram criados.</p>
+
+{% if pendencias %}
+<p class="aviso" role="status">{{ pendencias }} norma{{ pendencias|pluralize }} com pendência. <b>Arquivo ausente</b>: está no cadastro, mas o HTML não está em base/juridica, e a norma não entra no índice. <b>Sem cadastro</b>: o HTML existe, mas falta preencher os três campos, e construir um índice com ele dá erro.</p>
+{% endif %}
+
+<section class="bloco">
+  <form method="post" id="form-normas">
+    {% csrf_token %}
+    <div class="overflow-auto rolagem">
+      <table class="tabela-normas">
+        <thead>
+          <tr>
+            <th>Arquivo (chave)</th>
+            <th>Regime</th>
+            <th>Norma</th>
+            <th>URL de origem</th>
+            <th>Capturado em</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in linhas %}
+          <tr>
+            <td class="chave">{{ item.linha.chave }}{% if item.linha.regime %}.html{% endif %}</td>
+            <td>{{ item.linha.regime|upper|default:"—" }}</td>
+            <td>
+              <input type="text" name="norma__{{ item.linha.chave }}" value="{{ item.norma }}" maxlength="200" aria-label="Norma de {{ item.linha.chave }}"{% if item.erros %} aria-invalid="true"{% endif %}>
+              {% for erro in item.erros %}<p class="erro-linha">{{ erro }}</p>{% endfor %}
+            </td>
+            <td><input type="url" name="url__{{ item.linha.chave }}" value="{{ item.url }}" maxlength="500" aria-label="URL de {{ item.linha.chave }}"{% if item.erros %} aria-invalid="true"{% endif %}></td>
+            <td><input type="text" name="capturado_em__{{ item.linha.chave }}" value="{{ item.capturado_em }}" placeholder="AAAA-MM-DD" maxlength="10" size="10" aria-label="Data de captura de {{ item.linha.chave }}"{% if item.erros %} aria-invalid="true"{% endif %}></td>
+            <td>
+              {% if item.linha.situacao == "ok" %}<span class="situacao pronto">cadastrada</span>
+              {% elif item.linha.situacao == "arquivo_ausente" %}<span class="situacao falhou">arquivo ausente</span>
+              <button type="submit" name="remover" value="{{ item.linha.chave }}" class="secondary outline remover"
+                onclick="return confirm('Remover {{ item.linha.chave }} do cadastro? Alterações não salvas nesta tabela serão perdidas. Nenhum arquivo é apagado.')">Remover do cadastro</button>
+              {% else %}<span class="situacao falhou">sem cadastro</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </form>
+  <p class="nota">Ao salvar, a versão anterior do cadastro fica em <code>fontes.yaml.bak</code>. Linhas sem cadastro que ficarem totalmente em branco são ignoradas.</p>
+</section>
+
+<section class="bloco">
+  <h2>Enviar HTML de uma norma nova</h2>
+  <p class="nota">O arquivo é gravado em <code>base/juridica/</code> e cadastrado de uma vez. Ele só entra em índices construídos depois do envio.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="acao" value="enviar">
+    {{ formulario.non_field_errors }}
+    {{ formulario.regime.as_field_group }}
+    {{ formulario.arquivo.as_field_group }}
+    {{ formulario.norma.as_field_group }}
+    {{ formulario.url.as_field_group }}
+    {{ formulario.capturado_em.as_field_group }}
+    <button type="submit" class="secondary">Enviar e cadastrar</button>
+  </form>
+</section>
+{% endblock %}

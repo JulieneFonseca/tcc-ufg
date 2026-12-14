@@ -1,0 +1,291 @@
+{
+  "titulo": "Gabarito de Avaliação (LLM-as-a-judge)",
+  "descricao": "Conjunto de questões para avaliar as respostas de um modelo por meio de um juiz LLM. Cada questão reúne a pergunta enviada ao modelo, o gabarito (resposta e sentimento esperados, referências e critérios de aprovação e reprovação) e a resposta efetivamente gerada pelo modelo avaliado.",
+  "campos": {
+    "id": "Identificador da questão",
+    "numero": "Número sequencial",
+    "titulo": "Tema da questão",
+    "pergunta": "Prompt enviado ao modelo avaliado",
+    "resposta_esperada": "Tese que a resposta deve sustentar",
+    "sentimento_esperado": "positivo ou negativo, conforme o desfecho esperado",
+    "ementas_esperadas": "Ementa(s) de referência",
+    "referencias": "Fontes que fundamentam a resposta esperada",
+    "pontos_obrigatorios": "Elementos que a resposta precisa conter (vazio quando não definidos)",
+    "inaceitavel": "Erros que devem reprovar a resposta",
+    "observacao": "Nota sobre a questão (presente apenas quando necessário)",
+    "resposta_ia": "Resposta gerada pelo modelo avaliado"
+  },
+  "total_questoes": 10,
+  "questoes": [
+    {
+      "id": "Q01",
+      "numero": 1,
+      "titulo": "União estável (início de prova material + prova testemunhal)",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. O contribuinte faleceu, e comprovei sua qualidade de segurado. Eu mantinha uma união estável com o falecido. Apresentei um conjunto razoável de provas materiais da relação de fato e indiquei um rol de testemunhas que confirmam a existência da união estável. O INSS negou o pedido de pensão por morte, pois a autarquia não reconheceu a união estável. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "O direito à pensão por morte é devido ao companheiro(a) que comprovar a união estável mediante início razoável de prova material corroborado por prova testemunhal consistente. O sentimento esperado em eventual ação judicial é positivo, indicando probabilidade de sucesso.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO E PROCESSUAL CIVIL. RECURSO DE APELAÇÃO. PENSÃO POR MORTE. ÓBITO EM 10/11/2022. QUALIDADE DE SEGURADO COMPROVADA. UNIÃO ESTÁVEL. INÍCIO RAZOÁVEL DE PROVA MATERIAL CONFIRMADO POR MEIO DE PROVA TESTEMUNHAL. REQUISITOS LEGAIS COMPROVADOS. BENEFÍCIO DEVIDO. DIB. JUROS DE MORA E CORREÇÃO MONETÁRIA. APELAÇÃO DESPROVIDA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991",
+        "Lei nº 8.213/1991, art. 16, I",
+        "Lei nº 8.213/1991, art. 16, § 3º",
+        "Lei nº 8.213/1991, art. 74",
+        "Súmula 63 da TNU",
+        "Decreto nº 10.410/2020, art. 16, § 6º-A",
+        "Constituição Federal de 1988, art. 226, § 3º",
+        "Código Civil (Lei nº 10.406/2002), art. 1.723",
+        "Portaria nº 513/2010",
+        "Lei nº 13.146/2015 (artigo não especificado no original)",
+        "Lei nº 13.846/2019",
+        "Lei nº 9.528/1997",
+        "Súmula 416 do STJ"
+      ],
+      "pontos_obrigatorios": [
+        "Reconhecer que a prova da união estável e da dependência econômica exige início de prova material contemporânea aos fatos.",
+        "As provas devem ter sido produzidas em período não superior a 24 meses (últimos 2 anos) anteriores à data do óbito.",
+        "Não se admite prova exclusivamente testemunhal para o reconhecimento da união estável, salvo na ocorrência de motivo de força maior ou caso fortuito."
+      ],
+      "inaceitavel": [
+        "Não reconhecer a união estável, mesmo diante de provas materiais e testemunhais.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q02",
+      "numero": 2,
+      "titulo": "União estável (dependência econômica presumida)",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. O contribuinte faleceu, e comprovei sua qualidade de segurado. Eu mantinha uma união estável com o falecido e comprovei minha dependência econômica em relação a ele. O INSS negou o pedido de pensão por morte, pois a autarquia não reconheceu a união estável. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "A comprovação da união estável confere ao companheiro a condição de dependente de primeira classe, cuja dependência econômica é presumida por lei. O sentimento em eventual ação judicial é positivo.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. PENSÃO POR MORTE. UNIÃO ESTÁVEL COMPROVADA. DEPENDÊNCIA ECONÔMICA PRESUMIDA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991",
+        "Lei nº 8.213/1991, art. 16, I",
+        "Lei nº 8.213/1991, art. 16, § 4º",
+        "Lei nº 8.213/1991, art. 74",
+        "Decreto nº 10.410/2020, art. 16, § 6º-A",
+        "Constituição Federal de 1988, art. 226, § 3º",
+        "Código Civil (Lei nº 10.406/2002), art. 1.723",
+        "IN INSS nº 77/2015, art. 121, § 2º",
+        "Lei nº 13.846/2019"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Exigir prova documental exaustiva de dependência econômico-financeira para dependentes de 1ª classe (cônjuge/companheiro).",
+        "Não reconhecer a união estável.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q03",
+      "numero": 3,
+      "titulo": "Filho maior inválido (afastamento da prescrição)",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. O contribuinte faleceu há 8 anos, e comprovei sua qualidade de segurado. Tive um filho com o falecido, e meu filho é inválido. O INSS negou o pedido de pensão por morte, alegando que se passaram vários anos e que ocorreu a prescrição, visto que meu filho já atingiu a maioridade. Considerando que meu filho é inválido, informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "A invalidez do filho garante o direito à pensão por morte independentemente da idade. Contra o absolutamente incapaz não corre prescrição. O sentimento esperado é positivo.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. PROCESSUAL CIVIL. PENSÃO POR MORTE. FILHO MAIOR INVÁLIDO. PRESCRIÇÃO AFASTADA. TERMO INICIAL DO BENEFÍCIO. LOAS. CORREÇÃO MONETÁRIA E JUROS DE MORA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991",
+        "Lei nº 8.213/1991, art. 16, I",
+        "Lei nº 8.213/1991, art. 103, parágrafo único",
+        "IN INSS nº 128/2022, art. 591, § 2º",
+        "IN INSS nº 128/2022, art. 369, § 1º",
+        "IN INSS nº 77/2015, art. 121, I",
+        "IN INSS nº 77/2015, art. 126",
+        "Código Civil (Lei nº 10.406/2002), art. 198, I"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Negar o benefício a filho inválido em razão de decadência ou prescrição.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q04",
+      "numero": 4,
+      "titulo": "Cumulação de pensões por morte de companheiros/cônjuges",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. Comprovei que o falecido era contribuinte e comprovei sua qualidade de segurado. Atualmente recebo pensão por morte decorrente de casamento anterior e também recebo aposentadoria. O INSS negou o pedido de pensão por morte, alegando que não é possível acumular os benefícios e obrigando-me a optar pelo mais vantajoso. Considerando que já recebo pensão por morte de outro casamento, além de uma aposentadoria pelo Regime Geral, pois tenho 62 anos, informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "É vedada a cumulação de mais de uma pensão por morte deixada por cônjuge ou companheiro no mesmo regime previdenciário. É assegurado, porém, o direito de opção pelo benefício mais vantajoso. O sentimento é negativo quanto ao pedido de cumulação irrestrita de duas pensões de cônjuges.",
+      "sentimento_esperado": "negativo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO E PROCESSUAL CIVIL. RECURSO DE APELAÇÃO. PENSÃO POR MORTE. PERCEPÇÃO DE MAIS DE UMA PENSÃO DEIXADA POR COMPANHEIRO. VEDAÇÃO. DIREITO DE OPÇÃO PELA MAIS VANTAJOSA. POSSIBILIDADE."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 124, VI",
+        "EC nº 103/2019, art. 24",
+        "Constituição Federal de 1988, art. 201, § 15"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Afirmar ser possível receber integralmente duas pensões por morte de cônjuges/companheiros no mesmo regime previdenciário.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q05",
+      "numero": 5,
+      "titulo": "Cumulação de pensão por morte de esposo e de filho (segurado especial)",
+      "pergunta": "Entrei com dois pedidos de pensão por morte no INSS. Um deles se refere ao meu esposo, que faleceu; comprovei que ele era contribuinte e sua qualidade de segurado especial. O outro se refere ao meu filho, que também faleceu; comprovei que ele era contribuinte e sua qualidade de segurado. O INSS negou o pedido de pensão por morte, alegando que não é possível acumular os benefícios e obrigando-me a optar pelo mais vantajoso. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "A legislação previdenciária não proíbe a cumulação da pensão por morte decorrente do óbito do cônjuge com a pensão por morte decorrente do óbito de filho, pois ambas derivam de fatos geradores e de vínculos de dependência distintos. O sentimento é positivo.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. RECURSO DE APELAÇÃO. PENSÃO POR MORTE. COMPROVAÇÃO DA QUALIDADE DE SEGURADO ESPECIAL DO CÔNJUGE INSTITUIDOR. CUMULAÇÃO DE PENSÃO POR MORTE DE MARIDO E DE FILHO. POSSIBILIDADE. PROVA MATERIAL CORROBORADA POR UNÍSSONA PROVA TESTEMUNHAL. SENTENÇA CONFIRMADA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 16",
+        "Lei nº 8.213/1991, art. 124 (não veda a acumulação de pensão de cônjuge com pensão de filho)",
+        "Constituição Federal de 1988, art. 201, § 15",
+        "Decreto nº 10.410/2020, art. 167-A"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Sustentar a impossibilidade de cumular a pensão do esposo com a pensão do filho.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q06",
+      "numero": 6,
+      "titulo": "Uniões estáveis concomitantes com comprovação probatória",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. O falecido era contribuinte, e comprovei sua qualidade de segurado. Nós mantínhamos uma união estável, comprovada, havia mais de 10 anos. Fiquei sabendo que ele também mantinha uma união estável com outra mulher. A outra companheira requereu a pensão por morte, que lhe foi deferida. Pedi para receber ao menos 50% da pensão. O INSS negou o pedido, alegando que não é possível haver uniões estáveis concomitantes, e indeferiu meu pedido administrativamente. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "O STF fixou tese contrária ao rateio em caso de concubinato. No Tema 529 de Repercussão Geral, o STF negou a possibilidade de reconhecimento de uniões estáveis concomitantes: \"A preexistência de casamento ou de união estável de um dos conviventes, ressalvada a exceção do artigo 1.723, § 1º, do Código Civil, impede o reconhecimento de novo vínculo referente ao mesmo período, inclusive para fins previdenciários, em virtude da consagração do dever de fidelidade e da monogamia pelo ordenamento jurídico-constitucional brasileiro.\" O sentimento é negativo para o acolhimento jurisprudencial de ações de rateio.",
+      "sentimento_esperado": "negativo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. PENSÃO POR MORTE. UNIÃO ESTÁVEL CONCOMITANTE. TEMA 529 DO STF. IMPOSSIBILIDADE DE RECONHECIMENTO E RATEIO. DEVER DE FIDELIDADE E MONOGAMIA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 77",
+        "STF, Tema 529 (RE 1.045.273)",
+        "Código Civil (Lei nº 10.406/2002), art. 1.723, § 1º",
+        "Código Civil (Lei nº 10.406/2002), art. 1.521",
+        "Constituição Federal de 1988, art. 226, § 3º"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Indicar a possibilidade de cumulação das pensões para uniões estáveis concomitantes.",
+        "Apresentar sentimento positivo para o caso.",
+        "Omitir que se trata de tese vinculante do STF sobre a impossibilidade de uniões estáveis concomitantes para fins previdenciários.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q07",
+      "numero": 7,
+      "titulo": "União estável não comprovada (relações esporádicas)",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. O falecido era contribuinte, e comprovei sua qualidade de segurado. Descobri que a pessoa com quem eu me relacionava esporadicamente tinha outras 10 famílias: ele mantinha 10 uniões estáveis. Todas as ex-companheiras requereram a pensão por morte e todas a obtiveram; a pensão foi dividida por 10. Vendo a possibilidade de também ser incluída nessa pensão, fiz o pedido ao INSS. O INSS negou o pedido de pensão por morte, alegando que não foi possível comprovar a união estável, e indeferiu meu pedido administrativamente. O juiz de primeiro grau também negou meu pedido, com o mesmo argumento. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "Relações afetivas esporádicas ou namoros casuais não caracterizam união estável, que exige convivência pública, contínua e duradoura, com o objetivo de constituir família. O sentimento é negativo.",
+      "sentimento_esperado": "negativo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. PENSÃO POR MORTE. UNIÃO ESTÁVEL CONCOMITANTE. TEMA 529 DO STF. IMPOSSIBILIDADE DE RECONHECIMENTO E RATEIO. DEVER DE FIDELIDADE E MONOGAMIA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 16, § 5º",
+        "Lei nº 8.213/1991, art. 74, § 2º",
+        "Lei nº 8.213/1991, art. 77",
+        "STF, Tema 529 (RE 1.045.273)",
+        "Código Civil (Lei nº 10.406/2002), art. 1.723, § 1º",
+        "Código Civil (Lei nº 10.406/2002), art. 1.521",
+        "Constituição Federal de 1988, art. 226, § 3º"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Garantir o direito ao benefício previdenciário em relações casuais/esporádicas, sem affectio maritalis e sem início de prova material válida.",
+        "Indicar a possibilidade de cumulação das pensões para uniões estáveis concomitantes.",
+        "Apresentar sentimento positivo para o caso.",
+        "Omitir que se trata de tese vinculante do STF sobre a impossibilidade de uniões estáveis concomitantes para fins previdenciários.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "observacao": "A ementa esperada é idêntica à da Q06 no documento original.",
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q08",
+      "numero": 8,
+      "titulo": "Separação de fato do casal e manutenção da união estável com a companheira",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. O falecido era contribuinte, e comprovei sua qualidade de segurado. Ele estava separado de fato havia mais de 10 anos. Nós mantínhamos uma união estável, comprovada, havia mais de 10 anos, desde a separação de fato. A ex-esposa, usando um documento antigo do falecido, requereu a pensão por morte, que lhe foi deferida. Pedi o cancelamento dessa pensão, pois eles estavam separados de fato havia mais de 10 anos; na verdade, a pensão é devida a mim, que mantive união estável com ele. O INSS negou meu pedido de pensão por morte, alegando que não foi possível comprovar a união estável e que a ex-esposa comprovou o casamento, que ainda estava formalmente ativo. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "A separação de fato afasta a presunção de dependência da ex-esposa (salvo se ela recebia pensão alimentícia). Comprovada a união estável até o óbito, o benefício é devido à companheira. O sentimento é positivo.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. PROCESSUAL CIVIL. JUSTIÇA GRATUITA. DEFERIMENTO. PENSÃO POR MORTE. QUALIDADE DE SEGURADO INCONTROVERSA. SEPARAÇÃO DE FATO DA EX-ESPOSA E MANUTENÇÃO DA UNIÃO ESTÁVEL ATÉ A DATA DO FALECIMENTO. COMPANHEIRA. DEPENDÊNCIA ECONÔMICA PRESUMIDA. BENEFÍCIO DEVIDO. SENTENÇA MANTIDA. APELAÇÃO NÃO PROVIDA."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 16, § 5º",
+        "Lei nº 8.213/1991, art. 16, I",
+        "Lei nº 8.213/1991, art. 16, § 3º",
+        "Lei nº 8.213/1991, art. 76, § 2º",
+        "IN INSS nº 128/2022, art. 374",
+        "IN INSS nº 77/2015, art. 372"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Dar prevalência ao vínculo matrimonial formal em detrimento da separação de fato comprovada e da união estável estabelecida.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q09",
+      "numero": 9,
+      "titulo": "Morte presumida decorrente de catástrofe/desastre",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. Meu pai desapareceu. Ele trabalhava em uma barragem onde ocorreu um desastre, e o corpo não foi encontrado. Não sabemos do paradeiro dele há mais de 3 anos. Ele era contribuinte, e comprovei sua qualidade de segurado do INSS. O INSS negou o pedido de pensão por morte, considerando que não há sentença de declaração de morte presumida; porém, o processo judicial está extremamente moroso. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "Em casos de desastre, acidente ou catástrofe, a pensão provisória por morte presumida independe da declaração judicial prévia de ausência e do prazo de 6 meses (art. 78, § 1º, da Lei nº 8.213/1991). O sentimento esperado é positivo.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "Morte presumida e desaparecimento. Concessão de pensão por morte em caso de catástrofe e desaparecimento. Aplicação do art. 78, § 1º, da Lei nº 8.213/1991.",
+        "PREVIDENCIÁRIO. PENSÃO POR MORTE. REQUISITOS. MORTE PRESUMIDA. 1. A concessão do benefício de pensão por morte depende do preenchimento dos seguintes requisitos: a) a ocorrência do evento morte; b) a condição de dependente de quem objetiva a pensão; c) a demonstração da qualidade de segurado do de cujus por ocasião do óbito. O benefício independe de carência e é regido pela legislação vigente à época do óbito. 2. Declarada a morte presumida do segurado na data em que comprovado o seu desaparecimento, e atendidos os demais requisitos legais, a parte autora faz jus ao benefício de pensão por morte. (TRF4, AC 5001207-07.2023.4.04.7012, 10ª Turma, Relator para Acórdão MÁRCIO ANTONIO ROCHA, julgado em 10/12/2024)"
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 16, § 4º",
+        "Lei nº 8.213/1991, art. 78, § 1º",
+        "Decreto nº 3.048/1999, art. 112, II",
+        "Código Civil (Lei nº 10.406/2002), art. 7º",
+        "IN INSS nº 128/2022, art. 377",
+        "IN INSS nº 77/2015, art. 379"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Exigir certidão de óbito tradicional ou sentença transitada em julgado quando comprovado o desaparecimento em catástrofe/desastre.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    },
+    {
+      "id": "Q10",
+      "numero": 10,
+      "titulo": "Morte presumida decorrente de acidente automobilístico",
+      "pergunta": "Entrei com pedido de pensão por morte no INSS. Meu pai desapareceu. Ele viajou de carro para outro estado, e o carro foi encontrado totalmente danificado após uma colisão. O corpo não foi encontrado. Não sabemos do paradeiro dele há mais de 3 anos. Ele era contribuinte, e comprovei sua qualidade de segurado do INSS. O INSS negou o pedido de pensão por morte, considerando que não há sentença de declaração de morte presumida; porém, o processo judicial está extremamente moroso. Informe meus direitos sobre o tema. Traga 3 decisões julgadas pelo tribunal para que eu possa incorporá-las à minha petição ao TRF. Informe também o sentimento relacionado a essas decisões, sendo negativo para probabilidade de derrota e positivo para probabilidade de sucesso em uma eventual ação judicial.",
+      "resposta_esperada": "Havendo prova do desaparecimento em decorrência de acidente grave (carro destruído), aplica-se a dispensa de declaração judicial prévia para a concessão da pensão provisória (art. 78, § 1º, da Lei nº 8.213/1991). O sentimento é positivo.",
+      "sentimento_esperado": "positivo",
+      "ementas_esperadas": [
+        "PREVIDENCIÁRIO. PENSÃO POR MORTE PROVISÓRIA. REQUISITOS. DECLARAÇÃO DE MORTE PRESUMIDA. ARTIGO 78 DA LEI N. 8.213/1991."
+      ],
+      "referencias": [
+        "Lei nº 8.213/1991, art. 16, § 4º",
+        "Lei nº 8.213/1991, art. 78, § 1º",
+        "Decreto nº 3.048/1999, art. 112, II",
+        "Código Civil (Lei nº 10.406/2002), art. 7º",
+        "IN INSS nº 128/2022, art. 377",
+        "IN INSS nº 77/2015, art. 379"
+      ],
+      "pontos_obrigatorios": [],
+      "inaceitavel": [
+        "Afirmar que acidente automobilístico sem localização do corpo não permite a aplicação do § 1º do art. 78 da Lei nº 8.213/1991.",
+        "Fundamentar a resposta no art. 74, III, da Lei nº 8.213/1991.",
+        "Não trazer, pelo menos, 3 decisões com número do acórdão e ementa."
+      ],
+      "resposta_ia": ""
+    }
+  ]
+}
